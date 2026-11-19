@@ -1,0 +1,27 @@
+<div class="hero-stage">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span> MATERIALS SCIENCE · TSINGHUA UNIVERSITY</p>
+      <p class="hero-intro">Hello, I'm {{ site.title }}.</p>
+      <h1 class="knn-title">Exploring the<br> <span class="gradient-text">defects in KNN</span></h1>
+      <p class="hero-description">Finding new possibilities in functional ceramics,<br class="desktop-break"> from atomic defects to macroscopic properties.</p>
+      <div class="hero-actions">
+        <a class="primary-action" href="{{ '/research.html' | relative_url }}">Explore my research <span aria-hidden="true">↗</span></a>
+        <a class="secondary-action" href="{{ '/publications.html' | relative_url }}">Publications <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-topics"><span>01 / DEFECT CHEMISTRY</span><span>02 / SOLID STATE IONICS</span></div>
+    </div>
+    <figure class="crystal-figure">
+      <div class="figure-corner corner-tl" aria-hidden="true"></div><div class="figure-corner corner-tr" aria-hidden="true"></div><div class="figure-corner corner-bl" aria-hidden="true"></div><div class="figure-corner corner-br" aria-hidden="true"></div>
+      <div class="figure-label"><span class="status-dot"></span> KNN / PEROVSKITE</div>
+      <div class="crystal-glow" aria-hidden="true"></div>
+      <div class="crystal-fallback" aria-hidden="true"><span></span><span></span><span></span></div>
+      <canvas id="crystal-canvas" tabindex="0" role="img" aria-label="Schematic KNN perovskite with potassium, sodium, niobium, oxygen and an illustrative oxygen vacancy. Drag or use arrow keys to rotate." aria-describedby="crystal-caption crystal-legend"></canvas>
+      <div class="figure-axis" aria-hidden="true"><span>z</span><span>y</span><span>x</span></div>
+      <figcaption id="crystal-caption"><span>K₀.₅Na₀.₅NbO₃ · SCHEMATIC</span><span>DRAG TO ROTATE <span aria-hidden="true">↗</span></span></figcaption>
+      <div class="crystal-legend" id="crystal-legend"><span><i class="atom-key key-k"></i>K</span><span><i class="atom-key key-na"></i>Na</span><span><i class="atom-key key-nb"></i>Nb</span><span><i class="atom-key key-o"></i>O</span><span><i class="atom-key key-vacancy"></i>O vacancy</span></div>
+    </figure>
+  </div>
+  <div class="hero-bottom"><a href="#main-content" aria-label="Scroll to about me"><span class="scroll-mark" aria-hidden="true">↓</span></a></div>
+</div>
