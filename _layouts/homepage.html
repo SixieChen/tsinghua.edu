@@ -1,44 +1,36 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}" data-theme="dark">
+<html lang="{{ site.lang | default: 'en-US' }}" data-theme="dark">
   <head>
-    <title>{{ site.title }} | {{site.affiliation}}</title>
-
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ site.description }}">
-    <meta name="theme-color" content="#090d14">
+    <title>{% unless page.url == '/' %}{{ page.title }} | {% endunless %}{{ site.title }} | {{ site.affiliation }}</title>
+    <meta name="description" content="{{ site.description | escape }}">
+    <meta name="theme-color" content="#101112">
     <script>
-      try { var savedTheme = localStorage.getItem('sixie-theme'); if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme; } catch (e) {}
+      try {
+        const theme = localStorage.getItem('sixie-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (_) {}
     </script>
-    {% if site.keywords %}
-    <meta name="keywords" content="{{ site.keywords }}">
+    {% if site.keywords %}<meta name="keywords" content="{{ site.keywords | escape }}">{% endif %}
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="icon" href="{{ site.favicon }}" type="image/png">
+    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/newsreader-latin.woff2' | relative_url }}">
+    {% assign version = site.time | date: '%s' %}
+    {% assign icons = '/assets/img/icons.svg' | relative_url %}
+    <link rel="stylesheet" href="{{ '/assets/css/observatory.css' | relative_url }}?v={{ version }}">
+    {% if page.url == '/' %}
+    <link rel="stylesheet" href="{{ '/assets/css/crystal.css' | relative_url }}?v={{ version }}">
+    <link rel="modulepreload" href="{{ '/assets/vendor/three.r180.min.js' | relative_url }}">
+    {% elsif page.url == '/gallery.html' or page.url == '/research.html' %}
+    <link rel="stylesheet" href="{{ '/assets/css/image-viewer.css' | relative_url }}?v={{ version }}">
+    <script defer src="{{ '/assets/js/image-viewer.js' | relative_url }}?v={{ version }}"></script>
     {% endif %}
-    {% if site.canonical %}
-    <link rel="canonical" href="{{ site.canonical }}"/>
-    {% endif %}
-
-    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
-    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
-    <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
-
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin=anonymous>
-
-    {% if site.auto_dark_mode %}
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/publications.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/style-no-dark-mode.css">
-    <link rel="stylesheet" href="./assets/css/publications-no-dark-mode.css">
-    {% endif %}
-    <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    <link rel="stylesheet" href="{{ '/assets/css/observatory.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    <link rel="stylesheet" href="{{ '/assets/css/image-viewer.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    {% if site.mathjax %}
+    {% if site.mathjax and page.body_class == "knowledge-page" %}
     <script>
       window.MathJax = {
-        loader: {load: ['[tex]/ams', '[tex]/textmacros', '[tex]/noerrors', '[tex]/noundefined']},
         tex: {
           inlineMath: [['$', '$'], ['\\(', '\\)']],
           displayMath: [['$$', '$$'], ['\\[', '\\]']],
@@ -68,112 +60,80 @@
     {% endif %}
 
   </head>
-  <body class="observatory {{ page.body_class }} {% if page.url == '/' %}home-page{% endif %}">
+  <body class="observatory {{ page.body_class }} {% if page.url == '/' %}home-page{% endif %}" data-page="{{ page.title | slugify }}">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div id="reading-progress" aria-hidden="true"></div>
     <nav class="site-nav" aria-label="Primary navigation">
-      <a id="top" class="nav-brand" href="{{ '/' | relative_url }}" aria-label="Sixie Chen — Home"><span class="brand-symbol" aria-hidden="true">S<span>X</span>.</span><span class="brand-name">SIXIE CHEN<span>PERSONAL WEBSITE</span></span></a>
-      <div id="site-links" class="nav-links">
-        <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active" aria-current="page"{% endif %}>Home</a>
-        <a href="{{ '/research.html' | relative_url }}" {% if page.url == '/research.html' %}class="active" aria-current="page"{% endif %}>Research</a>
-        <a href="{{ '/publications.html' | relative_url }}" {% if page.url == '/publications.html' %}class="active" aria-current="page"{% endif %}>Publications</a>
-        <a href="{{ '/gallery.html' | relative_url }}" {% if page.url == '/gallery.html' %}class="active" aria-current="page"{% endif %}>Gallery</a>
-        <a href="{{ '/knowledge.html' | relative_url }}" {% if page.url == '/knowledge.html' %}class="active" aria-current="page"{% endif %}>Knowledge</a>
+      <div class="nav-inner measure">
+        <a id="top" class="nav-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
+          <img class="brand-mark on-dark" src="{{ site.favicon_dark }}" width="44" height="44" alt="SX">
+          <img class="brand-mark on-light" src="{{ site.favicon }}" width="44" height="44" alt="SX">
+          <span>{{ site.title }}</span>
+        </a>
+        <div id="site-links" class="nav-links">
+          {% assign routes = 'Home,Research,Publications,Gallery,Knowledge' | split: ',' %}
+          {% for route in routes %}
+          {% if route == 'Home' %}{% assign url = '/' %}{% else %}{% assign url = route | downcase | prepend: '/' | append: '.html' %}{% endif %}
+          <a href="{{ url | relative_url }}"{% if page.url == url %} aria-current="page"{% endif %}>{{ route }}</a>
+          {% endfor %}
+        </div>
+        <div class="nav-tools">
+          <button id="theme-toggle" class="icon-control" type="button" aria-label="Switch to light theme" title="Switch to light theme" hidden>
+            <svg class="icon on-dark" aria-hidden="true"><use href="{{ icons }}#sun"></use></svg><svg class="icon on-light" aria-hidden="true"><use href="{{ icons }}#moon"></use></svg>
+          </button>
+          {% if site.email-1 %}<a class="nav-contact" href="mailto:{{ site.email-1 }}" aria-label="Email Sixie Chen">Contact <svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-up-right"></use></svg></a>{% endif %}
+          <button class="nav-toggle icon-control" type="button" aria-label="Open navigation" aria-controls="site-links" aria-expanded="false"><svg class="icon closed" aria-hidden="true"><use href="{{ icons }}#menu"></use></svg><svg class="icon opened" aria-hidden="true"><use href="{{ icons }}#x"></use></svg></button>
+        </div>
       </div>
-      <div class="nav-tools">
-        <button id="motion-toggle" class="icon-control" type="button" aria-label="Pause animations" aria-pressed="false" title="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
-        <button id="theme-toggle" class="icon-control" type="button" aria-label="Switch to light theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
-        <button class="nav-toggle icon-control" type="button" aria-label="Open navigation" aria-controls="site-links" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      </div>
+      <div id="reading-progress" aria-hidden="true"></div>
     </nav>
     {% if page.url == '/' %}
     {% include observatory-hero.html %}
     {% else %}
-    <div class="page-heading"><p class="eyebrow"><span class="status-dot"></span> SIXIE CHEN / {% if page.title %}{{ page.title | upcase }}{% else %}NOTES{% endif %}</p><h1>{{ page.title }}</h1><div class="heading-line" aria-hidden="true"></div></div>
+    <header class="page-heading measure">
+      <h1 id="{% if page.body_class == 'knowledge-page' %}knowledge-notes{% else %}{{ page.title | slugify }}{% endif %}">{% if page.body_class == 'knowledge-page' %}Knowledge Notes{% else %}{{ page.title }}{% endif %}</h1>
+    </header>
     {% endif %}
-    <div class="wrapper site-shell">
-      <header class="profile-card">
-        <p class="eyebrow profile-kicker">THE RESEARCHER</p>
-        
+    <div class="site-shell measure">
+      <aside class="profile-card" aria-label="Researcher profile">
         {% if site.avatar %}
-        <a class="image avatar" href="{{ '/' | relative_url }}"><picture>
-          {% if site.avatar contains 'Avatar_SixieChen_34.png' %}<source srcset="{{ '/assets/img/avatar-optimized.webp' | relative_url }}" type="image/webp">{% endif %}
-          <img src="{{ site.avatar }}" alt="Portrait of {{ site.title }}" width="160" height="160" loading="lazy" />
-        </picture></a>
+        <a class="avatar" href="{{ '/' | relative_url }}">
+          <picture>
+            {% if site.avatar contains 'Avatar_SixieChen_34.png' %}<source srcset="{{ '/assets/img/avatar-optimized.webp' | relative_url }}" type="image/webp">{% endif %}
+            <img src="{{ site.avatar }}" alt="Portrait of {{ site.title }}" width="160" height="160" loading="lazy">
+          </picture>
+        </a>
         {% endif %}
-
-        <h2 class="profile-name">{{ site.title }}</h2>
-
+        <div class="profile-heading">
+          <h2 class="profile-name">{{ site.title }}</h2>
+          {% if site.position %}<p>{{ site.position }}</p>{% endif %}
+          {% if site.affiliation %}<a href="{{ site.affiliation_link }}">{{ site.affiliation }}</a>{% endif %}
+        </div>
         <div class="profile-meta">
-        {% if site.position %}
-        <div class="profile-position">{{ site.position }}</div>
-        {% endif %}
-        {% if site.affiliation %}
-        <div class="profile-affiliation"><a href="{{ site.affiliation_link }}" rel="noopener"><autocolor>{{ site.affiliation }}</autocolor></a></div>
-        {% endif %}
-        {% if site.address %}
-        <div class="profile-address"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> {{ site.address }}</div>
-        {% endif %}
-        {% if site.email-1 %}
-        <a class="profile-email" href="mailto:{{ site.email-1 }}">{{ site.email-1 }}</a>
-        {% endif %}
-        {% if site.email-2 %}
-        <a class="profile-email" href="mailto:{{ site.email-2 }}">{{ site.email-2 }}</a>
-        {% endif %}
-        {% if site.CoreLine %}
-        <div class="profile-coreline">{{ site.CoreLine }}</div>
-        {% endif %}
+          {% if site.address %}<div class="profile-address"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#map-pin"></use></svg>{{ site.address }}</div>{% endif %}
+          {% if site.email-1 %}<a href="mailto:{{ site.email-1 }}">{{ site.email-1 }}</a>{% endif %}
+          {% if site.email-2 %}<a href="mailto:{{ site.email-2 }}">{{ site.email-2 }}</a>{% endif %}
         </div>
         <div class="social-icons">
-        {% if site.google_scholar %}
-        <a href="{{ site.google_scholar }}" aria-label="Google Scholar">
-          <i class="ai ai-google-scholar" style="font-size:1.2rem"></i>
-        </a>  
-        {% endif %}
-
-        {% if site.cv_link %}
-        <a href="{{ site.cv_link }}" aria-label="CV">
-          <i class="ai ai-cv" style="font-size:1.3rem;"></i>
-        </a>
-        {% endif %}
-
-        {% if site.github_link %}
-        <a href="{{ site.github_link }}" aria-label="GitHub">
-          <i class="fab fa-github"></i>
-        </a>
-        {% endif %}
-
-        {% if site.linkedin %}
-        <a href="{{ site.linkedin }}" aria-label="LinkedIn">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        {% endif %}
-
-        {% if site.twitter %}
-        <a href="{{ site.twitter }}" aria-label="Twitter">
-          <i class="fab fa-twitter"></i>
-        </a>
-        {% endif %}
+          {% if site.google_scholar %}<a class="icon-control" href="{{ site.google_scholar | escape }}" aria-label="Google Scholar" title="Google Scholar"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#graduation-cap"></use></svg></a>{% endif %}
+          {% if site.cv_link %}<a class="icon-control" href="{{ site.cv_link | replace: ' ', '%20' }}" aria-label="Curriculum vitae (PDF)" title="Curriculum vitae (PDF)"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#file-text"></use></svg></a>{% endif %}
+          {% if site.github_link %}<a class="icon-control" href="{{ site.github_link }}" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#brand-github"></use></svg></a>{% endif %}
+          {% if site.linkedin %}<a class="icon-control" href="{{ site.linkedin }}" aria-label="LinkedIn" title="LinkedIn"><b aria-hidden="true">in</b></a>{% endif %}
+          {% if site.twitter %}<a class="icon-control" href="{{ site.twitter }}" aria-label="X (Twitter)" title="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#brand-x"></use></svg></a>{% endif %}
         </div>
-        <a class="profile-contact" href="mailto:{{ site.email-1 }}">Get in touch <span aria-hidden="true">↗</span></a>
-      </header>
+        {% if site.CoreLine %}<p class="profile-motto">{{ site.CoreLine }}</p>{% endif %}
+      </aside>
       <main id="main-content" class="content-panel" tabindex="-1">
-
-      {{ content }}
-
-      <br>
-
-      {% if site.enable_footnote %}
-      <p><small>Powered by Jekyll and <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank" rel="noopener">Minimal Light</a> theme.</small></p>
-      {% endif %}
-
+        {{ content }}
       </main>
     </div>
-    <footer class="site-footer"><a class="footer-signature" href="{{ '/' | relative_url }}">{{ site.title }}<span>Quaecumque sunt vera.</span></a><p>From the smallest structures,<br>to new possibilities.</p><div class="footer-meta"><span>BEIJING, CN <span id="beijing-time"></span></span><span>© {{ site.time | date: '%Y' }} {{ site.title }}</span></div></footer>
-    <button id="back-to-top" class="icon-control" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
-    <script src="{{ '/assets/js/observatory.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-    <script src="{{ '/assets/js/image-viewer.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
+    <footer class="site-footer measure">
+      <span>© {{ site.time | date: '%Y' }} {{ site.title }}</span>
+      {% if site.enable_footnote %}<small>Powered by Jekyll and <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank" rel="noopener">Minimal Light</a></small>{% endif %}
+      <span>Beijing <time id="beijing-time"></time></span>
+    </footer>
+    <button id="back-to-top" class="icon-control" type="button" aria-label="Back to top" title="Back to top" hidden><svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-up"></use></svg></button>
+    <script defer src="{{ '/assets/js/observatory.js' | relative_url }}?v={{ version }}"></script>
+    {% if page.url == '/' %}<script type="module" src="{{ '/assets/js/crystal.js' | relative_url }}?v={{ version }}"></script>{% endif %}
     {% if site.google_analytics %}
     <script>
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){

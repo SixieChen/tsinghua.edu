@@ -76,7 +76,7 @@
   text-decoration: none;
 }
 .image-viewer .icon-control:hover { color: #fff; background: rgba(255, 255, 255, .15); }
-.image-viewer :focus-visible { outline: 2px solid #83e8dc; outline-offset: 3px; }
+.image-viewer :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .image-viewer [hidden] { display: none !important; }
 .image-viewer .viewer-stage {
   display: flex;
@@ -105,7 +105,7 @@
 .image-viewer .viewer-prev, .image-viewer .viewer-next { position: absolute; top: 50%; }
 .image-viewer .viewer-prev { left: 20px; }
 .image-viewer .viewer-next { right: 20px; }
-.image-viewer .viewer-counter { display: block; text-align: center; color: #a0adbd; font: 12px/2 "Segoe UI", Arial, sans-serif; }
+.image-viewer .viewer-counter { display: block; text-align: center; color: #bcc3cd; font: var(--small)/2 var(--text); }
 @media (hover: none) { .image-expand { opacity: 1; transform: none; } }
 @media (max-width: 700px) {
   .image-viewer .viewer-stage { padding: 8px 14px; }

@@ -1,5 +1,3 @@
-## Gallery
-
 <div class="gallery-container">
   <div class="gallery-grid">
     {% for i in (1..30) %}
@@ -17,7 +15,7 @@
              loading="lazy"
              alt="Gallery image {{ i }}"
              class="gallery-image">
-        <span class="image-expand" aria-hidden="true"><i class="fas fa-expand"></i></span>
+        <span class="image-expand" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="{{ '/assets/img/icons.svg' | relative_url }}#expand"></use></svg></span>
       </button>
     {% endfor %}
   </div>

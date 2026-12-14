@@ -5,8 +5,6 @@ permalink: /knowledge.html
 body_class: knowledge-page
 ---
 
-# Knowledge Notes
-
 <div class="page-lead">
 <p>Research notes on electrical transport, defect chemistry, radiation response, and structural transitions in functional ceramics. General derivations are linked to literature examples, with particular attention to alkali niobates and ferroelectrics.</p>
 <p class="knowledge-meta">Updated 22 October 2026 · Literature readings consolidated by topic</p>

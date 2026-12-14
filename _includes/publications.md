@@ -12,7 +12,7 @@
     <button class="publication-image" type="button" data-image-viewer="publications" aria-label="Enlarge figure: {{ link.title | escape }}">
       {% assign image_size = site.data.image_sizes[link.image] %}
       <img src="{{ image_size.preview | default: link.image | relative_url }}" data-large="{{ image_size.large | default: link.image | relative_url }}" data-original="{{ link.image | relative_url }}" class="teaser img-fluid z-depth-1" alt="{{ link.title | escape }}" loading="lazy" {% if image_size %}width="{{ image_size.width }}" height="{{ image_size.height }}" style="aspect-ratio: {{ image_size.width }} / {{ image_size.height }};"{% endif %}>
-      <span class="image-expand" aria-hidden="true"><i class="fas fa-expand"></i></span>
+      <span class="image-expand" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="{{ '/assets/img/icons.svg' | relative_url }}#expand"></use></svg></span>
     </button>
     {% endif %}
     {% if link.conference_short %} 
@@ -33,13 +33,13 @@
       </div>
     <div class="links">
       {% if link.pdf %} 
-      <a href="{{ link.pdf }}" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">PDF</a>
+      <a href="{{ link.pdf }}" class="btn" target="_blank" rel="noopener">PDF <svg class="icon" aria-hidden="true"><use href="{{ '/assets/img/icons.svg' | relative_url }}#arrow-up-right"></use></svg></a>
       {% endif %}
       {% if link.page %} 
-      <a href="{{ link.page }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener" style="font-size:12px;">Details</a>
+      <a href="{{ link.page }}" class="btn" target="_blank" rel="noopener">Details <svg class="icon" aria-hidden="true"><use href="{{ '/assets/img/icons.svg' | relative_url }}#arrow-up-right"></use></svg></a>
       {% endif %}
       {% if link.notes %} 
-      <strong> <i style="color:#e74d3c">{{ link.notes }}</i></strong>
+      <span>{{ link.notes }}</span>
       {% endif %}
       {% if link.others %} 
       {{ link.others }}
@@ -48,8 +48,6 @@
   </div>
 </div>
 </li>
-
-<br>
 
 {% endfor %}
 

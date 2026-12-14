@@ -2,12 +2,13 @@
 (() => {
   'use strict';
   const ready = () => {
+    const icons = document.querySelector('.nav-tools use').getAttribute('href').split('#')[0];
+    const svg = name => `<svg class="icon" aria-hidden="true"><use href="${icons}#${name}"></use></svg>`;
     const setControl = (button, label, icon) => {
       button.setAttribute('aria-label', label);
       button.setAttribute('title', label);
       button.dataset.tooltip = label;
-      const glyph = button.querySelector('i');
-      if (glyph) glyph.className = `fas fa-${icon}`;
+      button.innerHTML = svg(icon);
     };
   // A shared, native dialog keeps both image collections keyboard accessible.
   const imageButtons = [...document.querySelectorAll('[data-image-viewer]')];
@@ -17,14 +18,15 @@
     viewer.setAttribute('aria-label', 'Image viewer');
     viewer.innerHTML = `
       <div class="viewer-toolbar">
-        <button class="icon-control viewer-zoom" type="button" aria-label="Zoom in" aria-pressed="false" data-tooltip="Zoom in"><i class="fas fa-search-plus" aria-hidden="true"></i></button>
-        <a class="icon-control viewer-original" target="_blank" rel="noopener" aria-label="Open original image" data-tooltip="Open original image"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
-        <button class="icon-control viewer-close" type="button" aria-label="Close image viewer" data-tooltip="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <button class="icon-control viewer-zoom" type="button" aria-label="Zoom in" aria-pressed="false" data-tooltip="Zoom in">${svg('zoom-in')}</button>
+        <a class="icon-control viewer-original" target="_blank" rel="noopener" aria-label="Open original image" data-tooltip="Open original image">${svg('external-link')}</a>
+        <button class="icon-control viewer-close" type="button" aria-label="Close image viewer" data-tooltip="Close">${svg('x')}</button>
       </div>
       <div class="viewer-stage"><img class="viewer-image" alt="" draggable="false"></div>
       <output class="viewer-counter" aria-live="polite"></output>
-      <button class="icon-control viewer-prev" type="button" aria-label="Previous image" data-tooltip="Previous image"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-      <button class="icon-control viewer-next" type="button" aria-label="Next image" data-tooltip="Next image"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>`;
+      <button class="icon-control viewer-prev" type="button" aria-label="Previous image" data-tooltip="Previous image">${svg('chevron-left')}</button>
+      <button class="icon-control viewer-next" type="button" aria-label="Next image" data-tooltip="Next image">${svg('chevron-right')}</button>`;
+    viewer.querySelectorAll('[data-tooltip]').forEach(button => { button.title = button.dataset.tooltip; });
     document.body.append(viewer);
     const image = viewer.querySelector('.viewer-image');
     const stage = viewer.querySelector('.viewer-stage');
@@ -42,7 +44,7 @@
     function setZoom(zoomed) {
       viewer.classList.toggle('is-zoomed', zoomed);
       viewer.style.setProperty('--zoom-width', `${Math.max(image.naturalWidth, stage.clientWidth * 1.6)}px`);
-      setControl(zoomButton, zoomed ? 'Fit image' : 'Zoom in', zoomed ? 'compress' : 'search-plus');
+      setControl(zoomButton, zoomed ? 'Fit image' : 'Zoom in', zoomed ? 'shrink' : 'zoom-in');
       zoomButton.setAttribute('aria-pressed', String(zoomed));
       stage.scrollTop = 0;
       stage.scrollLeft = 0;

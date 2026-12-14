@@ -1,27 +1,40 @@
-<div class="hero-stage">
-  <div class="hero-grid" aria-hidden="true"></div>
-  <div class="hero-inner">
+<header class="hero-stage" aria-labelledby="hero-name">
+  <div class="hero-inner measure">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="status-dot"></span> MATERIALS SCIENCE · TSINGHUA UNIVERSITY</p>
-      <p class="hero-intro">Hello, I'm {{ site.title }}.</p>
-      <h1 class="knn-title">Exploring the<br> <span class="gradient-text">defects in KNN</span></h1>
-      <p class="hero-description">Finding new possibilities in functional ceramics,<br class="desktop-break"> from atomic defects to macroscopic properties.</p>
+      <p class="discipline">Materials Science</p>
+      <h1 id="hero-name">{{ site.title }}<span aria-hidden="true">.</span></h1>
+      <p class="hero-affiliation">PhD student at <a href="{{ site.affiliation_link }}">{{ site.affiliation }}</a></p>
+      <p class="hero-description">I study how atomic defects shape the electrical properties of functional ceramics, especially potassium sodium niobate (KNN).</p>
       <div class="hero-actions">
-        <a class="primary-action" href="{{ '/research.html' | relative_url }}">Explore my research <span aria-hidden="true">↗</span></a>
-        <a class="secondary-action" href="{{ '/publications.html' | relative_url }}">Publications <span aria-hidden="true">→</span></a>
+        <a class="primary-action" href="{{ '/research.html' | relative_url }}">Research <svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-up-right"></use></svg></a>
+        <a class="secondary-action" href="{{ '/publications.html' | relative_url }}">Publications <svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-up-right"></use></svg></a>
       </div>
-      <div class="hero-topics"><span>01 / DEFECT CHEMISTRY</span><span>02 / SOLID STATE IONICS</span></div>
     </div>
-    <figure class="crystal-figure">
-      <div class="figure-corner corner-tl" aria-hidden="true"></div><div class="figure-corner corner-tr" aria-hidden="true"></div><div class="figure-corner corner-bl" aria-hidden="true"></div><div class="figure-corner corner-br" aria-hidden="true"></div>
-      <div class="figure-label"><span class="status-dot"></span> KNN / PEROVSKITE</div>
-      <div class="crystal-glow" aria-hidden="true"></div>
-      <div class="crystal-fallback" aria-hidden="true"><span></span><span></span><span></span></div>
-      <canvas id="crystal-canvas" tabindex="0" role="img" aria-label="Schematic KNN perovskite with potassium, sodium, niobium, oxygen and an illustrative oxygen vacancy. Drag or use arrow keys to rotate." aria-describedby="crystal-caption crystal-legend"></canvas>
-      <div class="figure-axis" aria-hidden="true"><span>z</span><span>y</span><span>x</span></div>
-      <figcaption id="crystal-caption"><span>K₀.₅Na₀.₅NbO₃ · SCHEMATIC</span><span>DRAG TO ROTATE <span aria-hidden="true">↗</span></span></figcaption>
-      <div class="crystal-legend" id="crystal-legend"><span><i class="atom-key key-k"></i>K</span><span><i class="atom-key key-na"></i>Na</span><span><i class="atom-key key-nb"></i>Nb</span><span><i class="atom-key key-o"></i>O</span><span><i class="atom-key key-vacancy"></i>O vacancy</span></div>
+    <figure class="crystal-figure" aria-label="KNN crystal structure">
+      <div class="crystal-view">
+        <img class="crystal-poster" src="{{ '/assets/img/knn.webp' | relative_url }}" width="1280" height="1280" alt="KNN perovskite unit cell with K and Na at the corners, Nb at the center, and O on the faces." fetchpriority="high">
+        <canvas id="crystal-canvas" role="img" aria-label="KNN unit cell" aria-describedby="crystal-caption crystal-help" hidden></canvas>
+        <span class="visually-hidden" id="crystal-help">Drag or use the arrow keys to rotate. Press Home to restore the initial view.</span>
+        <div class="atom-label" aria-hidden="true" hidden></div>
+      </div>
+      <figcaption id="crystal-caption">
+        <div class="crystal-title">
+          <span class="chem">K<sub>0.5</sub>Na<sub>0.5</sub>NbO<sub>3</sub></span>
+          <span class="crystal-legend">
+            <span><i class="key-k"></i>K</span><span><i class="key-na"></i>Na</span><span><i class="key-nb"></i>Nb</span><span><i class="key-o"></i>O</span>
+          </span>
+        </div>
+        <span class="visually-hidden">Idealized cubic perovskite. K and Na represent mixed occupancy. Atomic radii and the number of defects are illustrative.</span>
+        <div class="crystal-controls" hidden>
+          <button id="vacancy-toggle" type="button" role="switch" aria-checked="false" title="Show an oxygen vacancy"><span class="switch-track" aria-hidden="true"></span>O vacancy</button>
+          <button id="motion-toggle" class="icon-control" type="button" aria-label="Pause rotation" title="Pause rotation"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#pause"></use></svg><svg class="icon" aria-hidden="true"><use href="{{ icons }}#play"></use></svg></button>
+          <button id="reset-crystal" class="icon-control" type="button" aria-label="Reset view" title="Reset view"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#rotate-ccw"></use></svg></button>
+          <button id="expand-crystal" class="icon-control" type="button" aria-label="Enlarge model" title="Enlarge model" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#maximize-2"></use></svg><svg class="icon" aria-hidden="true"><use href="{{ icons }}#minimize-2"></use></svg></button>
+        </div>
+        <span class="visually-hidden" id="crystal-status" role="status"></span>
+      </figcaption>
     </figure>
+    <a class="about-link" href="#main-content"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-down"></use></svg> About me</a>
   </div>
-  <div class="hero-bottom"><a href="#main-content" aria-label="Scroll to about me"><span class="scroll-mark" aria-hidden="true">↓</span></a></div>
-</div>
+  <dialog id="crystal-dialog" aria-label="KNN crystal structure"></dialog>
+</header>
