@@ -4,11 +4,10 @@ title: Research
 permalink: /research.html
 ---
 
-## Research Interests
+## Defect chemistry in piezoelectric ceramics
+{: #research-interests }
 
-- **Functional Ceramics**
-- **Ferroelectrics**
-- **Solid State Chemistry**
+I use [impedance spectroscopy](./knowledge.html#fundamentals-of-impedance-spectroscopy) to study charge transport in potassium sodium niobate (KNN), a lead-free piezoelectric ceramic. I focus on how [point defects](./knowledge.html#defect-chemistry-of-electroceramics) such as oxygen vacancies move within grains and redistribute at [grain boundaries](./knowledge.html#defect-redistribution-grain-boundaries-and-fatigue).
 
 {% include_relative _includes/publications.md %}
 

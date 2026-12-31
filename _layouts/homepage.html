@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% unless page.url == '/' %}{{ page.title }} | {% endunless %}{{ site.title }} | {{ site.affiliation }}</title>
     <meta name="description" content="{{ site.description | escape }}">
-    <meta name="theme-color" content="#101112">
+    <meta name="theme-color" content="#0d1116">
     <script>
       try {
         const theme = localStorage.getItem('sixie-theme');
@@ -22,8 +22,9 @@
     {% assign icons = '/assets/img/icons.svg' | relative_url %}
     <link rel="stylesheet" href="{{ '/assets/css/observatory.css' | relative_url }}?v={{ version }}">
     {% if page.url == '/' %}
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/newsreader-italic.woff2' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/crystal.css' | relative_url }}?v={{ version }}">
-    <link rel="modulepreload" href="{{ '/assets/vendor/three.r180.min.js' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/crystal.js' | relative_url }}?v={{ version }}"></script>
     {% elsif page.url == '/gallery.html' or page.url == '/research.html' %}
     <link rel="stylesheet" href="{{ '/assets/css/image-viewer.css' | relative_url }}?v={{ version }}">
     <script defer src="{{ '/assets/js/image-viewer.js' | relative_url }}?v={{ version }}"></script>
@@ -133,7 +134,6 @@
     </footer>
     <button id="back-to-top" class="icon-control" type="button" aria-label="Back to top" title="Back to top" hidden><svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-up"></use></svg></button>
     <script defer src="{{ '/assets/js/observatory.js' | relative_url }}?v={{ version }}"></script>
-    {% if page.url == '/' %}<script type="module" src="{{ '/assets/js/crystal.js' | relative_url }}?v={{ version }}"></script>{% endif %}
     {% if site.google_analytics %}
     <script>
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){

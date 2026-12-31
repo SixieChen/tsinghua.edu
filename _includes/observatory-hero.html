@@ -1,40 +1,88 @@
 <header class="hero-stage" aria-labelledby="hero-name">
   <div class="hero-inner measure">
     <div class="hero-copy">
-      <p class="discipline">Materials Science</p>
-      <h1 id="hero-name">{{ site.title }}<span aria-hidden="true">.</span></h1>
-      <p class="hero-affiliation">PhD student at <a href="{{ site.affiliation_link }}">{{ site.affiliation }}</a></p>
-      <p class="hero-description">I study how atomic defects shape the electrical properties of functional ceramics, especially potassium sodium niobate (KNN).</p>
+      <p class="discipline"><svg width="42" height="18" viewBox="0 0 42 18" fill="none" aria-hidden="true"><path d="M1 9c5 0 5-7 10-7s5 14 10 14 5-14 10-14 5 7 10 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Defect Chemistry</p>
+      {% assign given = site.title | split: ' ' | first %}
+      <h1 id="hero-name">{{ given }} <em>{{ site.title | remove_first: given | strip }}</em><span aria-hidden="true">.</span></h1>
+      <p class="hero-affiliation">{{ site.position }} at <a href="{{ site.affiliation_link }}">{{ site.affiliation }}</a></p>
+      <p class="hero-description">I use <strong>impedance spectroscopy</strong> to study point defects and grain boundaries in piezoelectric ceramics.</p>
       <div class="hero-actions">
         <a class="primary-action" href="{{ '/research.html' | relative_url }}">Research <svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-up-right"></use></svg></a>
         <a class="secondary-action" href="{{ '/publications.html' | relative_url }}">Publications <svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-up-right"></use></svg></a>
       </div>
     </div>
-    <figure class="crystal-figure" aria-label="KNN crystal structure">
-      <div class="crystal-view">
-        <img class="crystal-poster" src="{{ '/assets/img/knn.webp' | relative_url }}" width="1280" height="1280" alt="KNN perovskite unit cell with K and Na at the corners, Nb at the center, and O on the faces." fetchpriority="high">
-        <canvas id="crystal-canvas" role="img" aria-label="KNN unit cell" aria-describedby="crystal-caption crystal-help" hidden></canvas>
-        <span class="visually-hidden" id="crystal-help">Drag or use the arrow keys to rotate. Press Home to restore the initial view.</span>
-        <div class="atom-label" aria-hidden="true" hidden></div>
-      </div>
-      <figcaption id="crystal-caption">
-        <div class="crystal-title">
-          <span class="chem">K<sub>0.5</sub>Na<sub>0.5</sub>NbO<sub>3</sub></span>
-          <span class="crystal-legend">
-            <span><i class="key-k"></i>K</span><span><i class="key-na"></i>Na</span><span><i class="key-nb"></i>Nb</span><span><i class="key-o"></i>O</span>
-          </span>
-        </div>
-        <span class="visually-hidden">Idealized cubic perovskite. K and Na represent mixed occupancy. Atomic radii and the number of defects are illustrative.</span>
-        <div class="crystal-controls" hidden>
-          <button id="vacancy-toggle" type="button" role="switch" aria-checked="false" title="Show an oxygen vacancy"><span class="switch-track" aria-hidden="true"></span>O vacancy</button>
-          <button id="motion-toggle" class="icon-control" type="button" aria-label="Pause rotation" title="Pause rotation"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#pause"></use></svg><svg class="icon" aria-hidden="true"><use href="{{ icons }}#play"></use></svg></button>
-          <button id="reset-crystal" class="icon-control" type="button" aria-label="Reset view" title="Reset view"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#rotate-ccw"></use></svg></button>
-          <button id="expand-crystal" class="icon-control" type="button" aria-label="Enlarge model" title="Enlarge model" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#maximize-2"></use></svg><svg class="icon" aria-hidden="true"><use href="{{ icons }}#minimize-2"></use></svg></button>
-        </div>
-        <span class="visually-hidden" id="crystal-status" role="status"></span>
-      </figcaption>
-    </figure>
     <a class="about-link" href="#main-content"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-down"></use></svg> About me</a>
+    <figure class="specimen" aria-label="Impedance spectroscopy of piezoelectric ceramics" data-scale="ceramic">
+      <div class="specimen-stage">
+        <div class="sample-view">
+          <img id="specimen-poster" src="{{ '/assets/img/ceramic.webp' | relative_url }}" width="1280" height="960" fetchpriority="high" alt="A polycrystalline KNN piezoelectric ceramic between two gold electrodes">
+          <canvas id="crystal-canvas" role="img" aria-label="KNN piezoelectric ceramic" aria-describedby="model-help" hidden></canvas>
+          <span id="model-help" class="visually-hidden">Drag the model or press the arrow keys to rotate. Home resets the view.</span>
+          <div class="model-tag" aria-hidden="true" hidden><span>KNN</span></div>
+          <span class="atom-label" hidden></span>
+          <button id="sample-action" type="button" aria-pressed="false" hidden></button>
+        </div>
+        <div class="spectrum">
+          <svg viewBox="0 0 434 155" class="nyquist" role="img" aria-labelledby="plot-title plot-desc">
+            <title id="plot-title">Nyquist plot</title>
+            <desc id="plot-desc">Model of grain and grain boundary impedance. The higher-frequency response is on the left. Both axes are in kilohms.</desc>
+            <defs>
+              <linearGradient id="trace" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="var(--bulk)"/>
+                <stop offset=".354" stop-color="var(--bulk)"/>
+                <stop offset=".45" stop-color="var(--interface)"/>
+                <stop offset="1" stop-color="var(--interface)"/>
+              </linearGradient>
+            </defs>
+            <path class="grid-path" d="M34 55 H376 M34 23 H376 M34 87 H376 M98 19 V119 M162 19 V119 M226 19 V119 M290 19 V119 M354 19 V119"/>
+            <path class="axis-path" d="M34 15 V119 H380"/>
+            <g class="axis-type">
+              <text x="25" y="124" text-anchor="end">0</text>
+              <text x="25" y="60" text-anchor="end" data-tick=".2">20</text>
+              <text x="162" y="139" text-anchor="middle" data-tick=".4">40</text>
+              <text x="354" y="139" text-anchor="middle" data-tick="1">100</text>
+              <text x="387" y="124">Z′</text>
+              <text class="loss-label" x="35" y="11" text-anchor="middle">−Z″</text>
+            </g>
+            <path class="plot-path" stroke="url(#trace)" d="M34 119 A64 64 0 0 1 162 119 A96 96 0 0 1 354 119"/>
+            <g class="plot-points"></g>
+            <g class="cursor" visibility="hidden">
+              <path class="cursor-line"/>
+              <circle class="cursor-halo" r="10"/>
+              <circle class="cursor-dot" r="4.7"/>
+            </g>
+          </svg>
+          <div class="plot-label"><span>Nyquist model</span><span>kΩ</span></div>
+          <input id="frequency" type="range" min="0" max="1000" value="600" step="1" aria-label="Frequency on the Nyquist plot" hidden>
+          <div class="frequency-readout"><span class="region"></span><output for="frequency" aria-live="off"></output></div>
+        </div>
+      </div>
+      <figcaption class="specimen-caption">
+        <div class="scale-tabs" role="group" aria-label="Structure" hidden>
+          <button type="button" data-mode="ceramic" aria-pressed="true">Ceramic</button>
+          <button type="button" data-mode="point" aria-pressed="false">Point defects</button>
+          <button type="button" data-mode="boundary" aria-pressed="false">Grain boundaries</button>
+        </div>
+        <div class="specimen-tools" hidden>
+          <button id="motion-toggle" class="icon-control" type="button" aria-label="Pause animation" title="Pause animation"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#pause"></use></svg><svg class="icon" aria-hidden="true"><use href="{{ icons }}#play"></use></svg></button>
+          <button id="reset-crystal" class="icon-control" type="button" aria-label="Reset view" title="Reset view"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#rotate-ccw"></use></svg></button>
+          <button id="expand-crystal" class="icon-control" type="button" aria-label="Explore model" aria-haspopup="dialog" title="Explore model"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#maximize-2"></use></svg><svg class="icon" aria-hidden="true"><use href="{{ icons }}#minimize-2"></use></svg></button>
+        </div>
+      </figcaption>
+      <div class="model-detail">
+        <div class="note-head">
+          <h2>Impedance spectroscopy</h2>
+          <p class="view-note"></p>
+        </div>
+        <div class="parameters">
+          <label for="r-grain">Grain resistance <output for="r-grain">40 kΩ</output></label>
+          <input id="r-grain" type="range" min="20" max="60" step="1" value="40">
+          <label for="r-boundary">Boundary resistance <output for="r-boundary">60 kΩ</output></label>
+          <input id="r-boundary" type="range" min="40" max="80" step="1" value="60">
+          <a class="read-note" href="{{ '/knowledge.html#direct-bridge-between-defects-and-impedance-spectroscopy' | relative_url }}">Research notes <svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-up-right"></use></svg></a>
+        </div>
+      </div>
+    </figure>
+    <dialog id="crystal-dialog" aria-label="Explore impedance spectroscopy"></dialog>
   </div>
-  <dialog id="crystal-dialog" aria-label="KNN crystal structure"></dialog>
 </header>

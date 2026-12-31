@@ -59,7 +59,7 @@
       themeToggle.hidden = false;
       const light = root.dataset.theme === 'light';
       const themeColor = document.querySelector('meta[name="theme-color"]');
-      if (themeColor) themeColor.content = light ? '#fafaf8' : '#101112';
+      if (themeColor) themeColor.content = light ? '#faf9f6' : '#0d1116';
       themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
       themeToggle.setAttribute('title', light ? 'Switch to dark theme' : 'Switch to light theme');
     };
