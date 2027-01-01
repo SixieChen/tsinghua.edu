@@ -7,89 +7,100 @@
 }
 
 .hero-stage, #crystal-dialog {
-  --bulk: #92d6e6;
-  --interface: #ff8c6a;
-  --graph-rule: #505e69;
-  --field: #42607c;
+  --bulk: #64dcff;
+  --interface: #c2a0ff;
+  --graph-rule: #6379aa;
+  --name-start: #9ddfff;
+  --name-end: #ba95ff;
+  --halo: rgb(6 11 33 / .75);
 }
 [data-theme="light"] :is(.hero-stage,#crystal-dialog) {
-  --bulk: #166d83;
-  --interface: #b44525;
-  --graph-rule: #9caaaf;
-  --field: #c6d0d6;
+  --bulk: #00638e;
+  --interface: #6830bc;
+  --graph-rule: #8c9bbe;
+  --name-start: #1260c1;
+  --name-end: #783fc7;
+  --halo: rgb(241 246 255 / .86);
 }
 .hero-stage { position: relative; overflow: clip; isolation: isolate; border-bottom: 1px solid var(--rule); }
 .hero-stage::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse 40% 65% at 74% 36%, color-mix(in srgb,var(--field) 32%,transparent), transparent);
+  z-index: -2;
+  background: linear-gradient(to top, var(--paper), transparent 16%), var(--sky) center 45% / cover no-repeat;
 }
 .hero-inner {
   display: grid;
   position: relative;
   grid-template-columns: 45% 55%;
-  grid-template-rows: minmax(0,1fr) auto;
-  min-height: clamp(39rem, calc(100svh - 12rem), 47rem);
+  grid-template-rows: minmax(0,1fr);
+  min-height: clamp(39rem, calc(100svh - 11rem), 49rem);
   align-items: center;
-  padding-block: 1rem 1.75rem;
+  padding-block: 1rem 1.5rem;
 }
-.hero-copy { position: relative; z-index: 1; padding: 2rem 0 1rem; }
+.hero-copy { position: relative; padding: 2rem 0 1rem; }
 .discipline {
-  display: flex;
-  align-items: center;
-  gap: .85rem;
   color: var(--accent);
-  font-size: .8125rem;
-  font-weight: 580;
+  font-size: clamp(.8125rem, 1.1vw, 1rem);
+  font-weight: 490;
   line-height: 1.55;
-  text-transform: uppercase;
 }
-.discipline svg { flex: none; }
+.discipline span { white-space: nowrap; }
 .hero-copy h1 {
-  margin: 1.85rem 0 1.25rem -.045em;
+  margin: 1.75rem 0 1.25rem -.045em;
   color: var(--ink);
-  font-size: 7rem;
+  font-size: clamp(3rem, 7.1vw, 6.5rem);
+  letter-spacing: -.027em;
   font-weight: 415;
-  line-height: .99;
+  line-height: 1;
   white-space: nowrap;
 }
-.hero-copy h1 em { font-weight: 415; }
-.hero-copy h1 span { color: var(--accent); }
-.hero-affiliation { color: var(--ink); font-size: 1.375rem; font-weight: 455; line-height: 1.55; }
-.hero-affiliation a:hover { text-decoration: underline; text-underline-offset: .22em; }
-.hero-description { max-width: 27.5rem; margin-top: 1.15rem; color: var(--muted); font-size: 1.1875rem; line-height: 1.65; text-wrap: pretty; }
-.hero-description strong { color: var(--copy); font-weight: 480; }
-.hero-actions { display: flex; align-items: center; gap: 1.875rem; margin-top: 2.125rem; }
-.hero-actions a {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.125rem;
-  min-height: 3.125rem;
-  font-size: var(--regular);
-  font-weight: 540;
-  line-height: 1.35;
-  transition: background-color .18s, color .18s;
+.hero-copy h1 em {
+  font-weight: 415;
+  padding-right: .045em;
+  margin-right: -.045em;
+  background: linear-gradient(105deg,var(--name-start),var(--name-end) 94%);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
 }
-.primary-action { background: var(--button); color: #160f0b; border-radius: 2rem; padding-inline: 1.5rem 1.25rem; }
-.primary-action:hover { color: #0d1116; background: #ffa288; }
-.secondary-action { color: var(--ink); }
-.hero-actions .secondary-action { gap: .625rem; }
-.secondary-action .icon { color: var(--accent); }
-.hero-actions .icon, .nav-contact .icon { transition: transform .2s; }
-.hero-actions a:hover .icon, .nav-contact:hover .icon { transform: translate(2px,-2px); }
-.about-link { display: inline-flex; align-items: center; gap: .65rem; width: fit-content; color: var(--muted); font-size: var(--small); font-weight: 480; min-height: 2.75rem; }
-.about-link .icon { color: var(--accent); }
+.hero-copy h1 span { color: var(--iris); text-shadow: 0 0 .28em rgb(154 113 255 / .45); }
+.hero-motto {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.25rem;
+  font: italic 430 clamp(1.375rem,1.95vw,1.75rem)/1.35 var(--serif);
+  color: var(--ink);
+}
+.hero-motto::before {
+  content: "";
+  display: block;
+  width: 3.25rem;
+  height: 1px;
+  margin-bottom: .16em;
+  background: linear-gradient(90deg,var(--bulk),var(--interface));
+  box-shadow: 0 0 7px rgb(140 136 255 / .48);
+}
+.hero-affiliation { color: var(--ink); font-size: clamp(1.0625rem, 1.58vw, 1.375rem); font-weight: 455; line-height: 1.55; }
+.hero-affiliation a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.hero-description { max-width: min(96%,30.5rem); margin-top: 1.15rem; color: var(--muted); font-size: clamp(1rem, 1.38vw, 1.1875rem); line-height: 1.65; text-wrap: pretty; }
+.hero-description strong { color: var(--copy); font-weight: 480; }
+.hero-description span { white-space: nowrap; }
+.nav-contact .icon { transition: transform .2s; }
+.nav-contact:hover .icon { transform: translate(2px,-2px); }
+
+/* The three models share a field, a set of controls and a spectrum. */
 .specimen {
   display: grid;
   position: relative;
   grid-column: 2;
   grid-row: 1 / -1;
-  grid-template-rows: minmax(0,1fr) auto;
+  grid-template-rows: minmax(0,1fr);
   align-self: stretch;
   min-width: 0;
-  margin-left: 1rem;
+  margin-left: .5rem;
 }
 .specimen-stage {
   display: grid;
@@ -98,59 +109,99 @@
   position: relative;
   min-height: 0;
 }
-.sample-view { position: relative; width: 100%; height: 100%; min-height: 0; isolation: isolate; }
+.sample-view {
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+}
 .sample-view::before {
   content: "";
   position: absolute;
   pointer-events: none;
-  inset: -18% -10% -3%;
-  background-image: radial-gradient(circle, var(--graph-rule) .8px, transparent 1.05px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse closest-side, #000 4%, transparent 99%);
-  opacity: .62;
+  inset: 0;
+  mask-image: radial-gradient(ellipse 55% 55% at center,#000 69%,transparent);
+  background: radial-gradient(ellipse 36% 40% at 50% 30%, rgb(93 165 255 / .24), transparent),
+              radial-gradient(ellipse 28% 33% at 20% 70%, rgb(60 141 255 / .13), transparent),
+              radial-gradient(ellipse 29% 34% at 80% 70%, rgb(147 88 255 / .16), transparent);
 }
-.sample-view::after {
+.model-field { position: relative; width: 100%; height: 100%; width: min(100%, 154cqh); height: min(100%, 96cqw); }
+#crystal-canvas, .magnifications, .orbit, .model img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+.orbit { overflow: visible; fill: none; stroke: var(--accent); stroke-opacity: .35; }
+.orbit ellipse { vector-effect: non-scaling-stroke; stroke-width: .85px; }
+.satellite { stroke: none; fill: var(--ink); filter: drop-shadow(0 0 3px var(--accent)); }
+.model {
+  position: absolute;
+  touch-action: pan-y pinch-zoom;
+  outline-offset: -2px;
+}
+.model[tabindex] { cursor: grab; }
+.model[tabindex]:active { cursor: grabbing; }
+.model::before {
   content: "";
   position: absolute;
-  bottom: 1%;
-  left: 21%;
-  width: 59%;
-  height: 8%;
+  bottom: 0;
+  left: 18%;
+  width: 64%;
+  height: 9%;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(ellipse closest-side, rgb(0 0 0 / .38), transparent);
-  filter: blur(7px);
+  background: radial-gradient(ellipse closest-side, rgb(1 4 19 / .52), transparent);
+  filter: blur(5px);
 }
-[data-theme="light"] .sample-view::after { opacity: .45; }
-#crystal-canvas, #specimen-poster { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; }
-#specimen-poster { pointer-events: none; }
-#crystal-canvas { cursor: grab; touch-action: pan-y pinch-zoom; outline-offset: -2px; }
-#crystal-canvas:active { cursor: grabbing; }
-.model-tag {
+[data-theme="light"] .model::before { opacity: .42; }
+.model img { left: 50%; transform: translateX(-50%); width: 132%; max-width: none; }
+.ceramic { left: 25.5%; top: 0; width: 49%; height: 58%; }
+.point, .boundary { top: 48%; width: 37%; height: 46%; }
+.point { left: 1.5%; }
+.boundary { right: 1.5%; }
+.magnifications { fill: none; z-index: 1; }
+.magnifications path { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-width: 1; }
+.grain-link { stroke: var(--bulk); }
+.boundary-link { stroke: var(--interface); }
+.grain-link, .boundary-link { opacity: .8; stroke-dasharray: 4 4; }
+.ceramic-link { stroke: var(--copy); }
+.magnifications path { filter: drop-shadow(0 1px 2px var(--halo)); }
+.model-name, .ceramic-name, .plot-label, .frequency-readout { text-shadow: 0 0 .45rem var(--halo), 0 1px 3px var(--halo); }
+.model-name, .ceramic-name {
   position: absolute;
-  left: var(--tag-x);
-  top: var(--tag-y);
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  gap: .6rem;
+  color: var(--ink);
   font-size: var(--small);
-  color: var(--copy);
-  line-height: 1.4;
+  font-weight: 470;
+  line-height: 1.3;
   pointer-events: none;
-  white-space: nowrap;
 }
-.model-tag::before { content: ""; width: calc(var(--tag-width) - var(--rise)); margin-left: var(--rise); border-top: 1px solid var(--muted); }
-.model-tag::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 100%; left: -2px; top: calc(50% + var(--rise, 0px) - 2.5px); background: var(--accent); }
-[data-scale="point"] .model-tag span::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: var(--rise);
-  border-top: 1px solid var(--muted);
-  transform: skewY(-45deg);
-  transform-origin: right;
+.ceramic-name { right: 78.5%; top: 15%; transform: translateY(-50%); text-align: right; }
+.model-name { top: 96%; transform: translate(-50%,-50%); white-space: nowrap; }
+.point-name { left: 20%; }
+.boundary-name { left: 80%; }
+.model-name::before { content: ""; display: inline-block; width: .43em; height: .43em; margin: 0 .55em .13em 0; border-radius: 50%; background: var(--interface); }
+.point-name::before { background: var(--bulk); }
+@container (max-aspect-ratio: 5 / 4) {
+  .ceramic { top: 0; left: 22%; width: 56%; height: 54%; }
+  .point, .boundary { top: 51%; width: 43%; height: 41%; }
+  .point { left: 0; }
+  .boundary { right: 0; }
+  .point-name { left: 21.5%; }
+  .boundary-name { left: 78.5%; }
+}
+@container (max-width: 490px) {
+  .model-name, .ceramic-name { font-size: .8125rem; }
+}
+@container (max-width: 370px) {
+  .model-name, .ceramic-name { font-size: .75rem; }
 }
 .atom-label {
   position: absolute;
@@ -158,17 +209,26 @@
   color: var(--ink);
   font-size: var(--small);
   pointer-events: none;
+  z-index: 2;
   padding: .18rem .6rem;
   background: var(--bar);
   border-radius: .3rem;
 }
-.spectrum { position: relative; width: min(100%, 28rem); margin-block: .875rem .5rem; font-variant-numeric: tabular-nums; }
+.spectrum { position: relative; isolation: isolate; width: min(94%, 30rem); margin: 1.125rem 0 0; font-variant-numeric: tabular-nums; }
+.spectrum::before {
+  content: "";
+  position: absolute;
+  inset: -9% -7%;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side,var(--paper) 8%,var(--halo) 71%,transparent);
+  pointer-events: none;
+}
 .nyquist { display: block; width: 100%; height: auto; overflow: visible; }
 .grid-path, .axis-path, .plot-path, .cursor-line { fill: none; }
 .grid-path { stroke: var(--graph-rule); stroke-opacity: .38; stroke-dasharray: 2 4; }
 .axis-path { stroke: var(--graph-rule); }
 .axis-type { fill: var(--muted); font-size: 13px; }
-.plot-path { stroke-width: 1.75; }
+.plot-path { stroke-width: 1.8; filter: drop-shadow(0 0 3px rgb(116 161 255 / .38)); }
 .plot-points circle { fill: var(--paper); stroke-width: 1.65; }
 .plot-label { display: flex; gap: .45rem; align-items: baseline; position: absolute; top: 0; left: 15.7%; font-size: .8125rem; line-height: 1.35; color: var(--muted); pointer-events: none; }
 .plot-label span + span::before { content: "·"; margin-right: .45rem; }
@@ -193,55 +253,13 @@
 .cursor-halo { fill: currentColor; opacity: .2; }
 .cursor-dot { fill: currentColor; stroke: var(--paper); stroke-width: 1.4; }
 .cursor-line { stroke: currentColor; opacity: .75; stroke-dasharray: 3 3; }
-.specimen-caption, .scale-tabs, .specimen-tools { display: flex; align-items: center; }
 .specimen button { touch-action: manipulation; }
-.specimen-caption { gap: 1rem; justify-content: center; }
-.scale-tabs { gap: 1.625rem; }
-.scale-tabs button {
-  position: relative;
-  min-height: 2.75rem;
-  font-weight: 480;
-  font-size: .9375rem;
-  color: var(--muted);
-  line-height: 1.25;
-  white-space: nowrap;
-}
-.scale-tabs button[aria-pressed="true"], .scale-tabs button:hover { color: var(--ink); }
-.scale-tabs [aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; bottom: .125rem; background: var(--accent); }
-.specimen-tools { padding-left: .5rem; position: relative; }
-.specimen-tools::before { content: ""; position: absolute; left: 0; width: 1px; height: 1.25rem; background: var(--rule); }
+.specimen-tools { display: flex; align-items: center; position: absolute; top: 0; right: 0; z-index: 2; }
 .specimen-tools .icon-control { width: 2.375rem; height: 2.375rem; }
 .specimen-tools .icon { width: 1.0625rem; height: 1.0625rem; }
 .specimen-tools svg + svg, #crystal-dialog #expand-crystal svg:first-child, [data-motion="paused"] #motion-toggle svg:first-child { display: none; }
 #crystal-dialog #expand-crystal svg + svg, [data-motion="paused"] #motion-toggle svg + svg { display: block; }
-.model-detail, #sample-action { display: none; }
-#crystal-dialog #sample-action {
-  display: inline-flex;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: -3.125rem;
-  align-items: center;
-  justify-content: center;
-  gap: .625rem;
-  min-height: 2.625rem;
-  white-space: nowrap;
-  font-size: var(--small);
-  padding: 0 1.25rem;
-  color: var(--ink);
-  border-radius: 2rem;
-  border: 1px solid var(--rule);
-  background: var(--bar);
-}
-#sample-action[aria-pressed]::before {
-  content: "";
-  width: .57rem;
-  height: .57rem;
-  border-radius: 50%;
-  border: 1px solid var(--muted);
-}
-#crystal-dialog #sample-action:is(:hover,[aria-pressed="true"]) { border-color: var(--accent); }
-#sample-action[aria-pressed="true"]::before { border-color: var(--accent); background: var(--accent); }
+.model-detail { display: none; }
 
 #crystal-dialog {
   margin: auto;
@@ -252,154 +270,124 @@
   max-height: none;
   border: 0;
   color: var(--ink);
-  background: var(--paper);
+  background: linear-gradient(var(--halo),var(--halo)), var(--sky) center / cover no-repeat var(--paper);
 }
 html:has(#crystal-dialog[open]) { overflow: hidden; }
 #crystal-dialog .specimen {
-  grid-template-columns: 1fr minmax(19rem,36%);
-  grid-template-rows: minmax(min-content,1fr) auto minmax(min-content,1fr) auto;
+  grid-template-columns: 1fr minmax(19rem,35%);
+  grid-template-rows: minmax(min-content,1fr) auto minmax(min-content,1fr);
   align-items: center;
   height: 100%;
-  min-height: 39rem;
-  gap: 1.5rem 3rem;
+  min-height: 40rem;
+  gap: 1.25rem 3rem;
   max-width: 90rem;
-  padding: 2rem 5% max(1.75rem, env(safe-area-inset-bottom));
+  padding: 4.5rem 5% max(2rem, env(safe-area-inset-bottom));
   margin: 0 auto;
 }
 #crystal-dialog .specimen-stage { display: contents; }
-#crystal-dialog .sample-view { grid-column: 1; grid-row: 1 / 4; height: calc(100% - 3.375rem); align-self: start; }
+#crystal-dialog .sample-view { grid-column: 1; grid-row: 1 / 4; height: 100%; align-self: stretch; }
 #crystal-dialog .spectrum { grid-column: 2; grid-row: 2; width: 100%; margin: 0; }
 #crystal-dialog .frequency-readout { right: 3%; }
 #crystal-dialog .model-detail { display: contents; }
 .note-head { grid-column: 2; grid-row: 1; align-self: end; }
 .model-detail h2 { font-size: 2.125rem; margin: 0 0 .9rem; }
 .view-note { color: var(--copy); font-size: var(--regular); line-height: 1.6; }
-.parameters { display: grid; grid-column: 2; grid-row: 3; gap: .35rem; align-self: start; }
-.parameters label { display: flex; justify-content: space-between; font-size: var(--small); }
-.parameters input { width: 100%; margin: 0 0 .6rem; cursor: pointer; }
-.parameters input:first-of-type { accent-color: var(--bulk); }
-.parameters input:last-of-type { accent-color: var(--interface); }
-.parameters output { font-variant-numeric: tabular-nums; }
+.model-actions { display: grid; grid-column: 2; grid-row: 3; gap: .35rem; align-self: start; }
 .read-note { display: flex; width: fit-content; align-items: center; gap: .4rem; margin-top: 1rem; font-size: var(--small); color: var(--accent); pointer-events: auto; }
-#crystal-dialog .specimen-caption { grid-column: 1 / -1; grid-row: 4; border-top: 1px solid var(--rule); padding-top: 1rem; }
+#crystal-dialog .specimen-tools { top: .75rem; right: 4%; }
 #crystal-dialog .specimen-tools .icon-control { width: 2.75rem; height: 2.75rem; }
-#crystal-dialog #crystal-canvas { touch-action: none; }
+#crystal-dialog .model { touch-action: none; }
 #crystal-dialog .sample-view::before { inset: 0; }
-
-@media (max-width: 1350px) {
-  .hero-copy h1 { font-size: 6.25rem; }
-  .hero-description { max-width: 25rem; }
+.experiments { display: flex; gap: .75rem 1.25rem; flex-wrap: wrap; padding-block: .5rem 0; }
+.experiments button { display: inline-flex; gap: .45rem; align-items: center; min-height: 2.25rem; font-size: var(--small); }
+.experiments button:hover { color: var(--accent); }
+.experiments [aria-pressed]::before {
+  content: "";
+  width: .58rem;
+  height: .58rem;
+  border-radius: 50%;
+  border: 1px solid var(--muted);
 }
+.experiments [aria-pressed="true"]::before { border-color: var(--accent); background: var(--accent); }
+#ion-hop::after { content: "→"; color: var(--accent); }
 @media (max-width: 1220px) {
-  .hero-copy h1 { font-size: 5.5rem; }
-  .hero-description { max-width: 23rem; font-size: var(--lead); }
-  .hero-affiliation { font-size: 1.25rem; }
-  .hero-inner { min-height: clamp(36rem,calc(100svh - 11rem),43rem); }
-  .scale-tabs { gap: 1.25rem; }
+  .hero-inner { min-height: clamp(36rem,calc(100svh - 10rem),43rem); }
   .specimen { margin: 0; }
-  .specimen-caption { gap: .875rem; }
+  .spectrum { width: min(93%,27rem); }
 }
 @media (max-width: 1050px) {
-  .hero-copy h1 { font-size: 4.875rem; }
-  .hero-affiliation { font-size: 1.1875rem; }
-  .hero-description { max-width: 22rem; }
   .hero-inner { min-height: 37rem; }
-  .hero-actions { gap: 1.4rem; }
-  .hero-actions a { min-height: 3rem; font-size: .9375rem; }
-  .scale-tabs { gap: 1.1rem; }
-  .scale-tabs button { font-size: var(--small); }
-  .specimen-tools { padding: 0; }
-  .specimen-tools::before { display: none; }
-  .specimen-tools .icon-control { width: 2.25rem; }
-  .specimen-caption { gap: .625rem; }
-  .spectrum { width: min(95%,25rem); }
+  .hero-inner > .specimen .specimen-tools { flex-direction: column-reverse; right: -.5rem; }
+  .spectrum { width: min(96%,25rem); }
   #crystal-dialog .frequency-readout { font-size: .75rem; right: 1%; }
   #crystal-dialog .plot-label { font-size: .75rem; }
+  .experiments { gap: .25rem .75rem; }
+  .experiments button { font-size: .8125rem; }
 }
 @media (max-width: 930px) {
-  .hero-copy h1 { font-size: 4.375rem; }
-  .hero-description { font-size: var(--regular); max-width: 19rem; }
-  .hero-affiliation { font-size: 1.0625rem; }
   .hero-inner { min-height: 34rem; }
-  .scale-tabs { gap: 1.25rem; }
-  .hero-inner > .specimen > .specimen-caption .specimen-tools { position: absolute; right: -.5rem; top: 0; }
-  .specimen-tools .icon-control { width: 2.375rem; }
-  .specimen-caption { position: static; }
-  .hero-inner > .specimen .sample-view { margin-top: .25rem; }
-  .hero-actions { gap: 1rem; }
-  .hero-actions a { gap: .5rem; }
-  .primary-action { padding-inline: 1.15rem; }
+  .hero-copy h1 { margin-block: 1.35rem 1rem; }
+  .hero-description { max-width: 94%; }
+  .discipline { font-size: .78125rem; }
 }
 @media (max-width: 810px), (max-height: 600px) {
   #crystal-dialog .specimen {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: .75rem;
+    gap: 1rem;
     height: auto;
     min-height: 100%;
-    padding: .5rem 6% 1rem;
+    padding: .5rem 6% 1.5rem;
   }
-  #crystal-dialog .specimen-caption { order: -1; width: 100%; padding: 0; border: none; justify-content: space-between; }
-  #crystal-dialog .sample-view { height: clamp(12rem,32svh,22rem); margin-bottom: 3.5rem; }
+  #crystal-dialog .specimen-tools { order: -1; position: static; align-self: flex-end; margin-bottom: -1rem; }
+  #crystal-dialog .sample-view { height: min(85vw,26rem); }
   #crystal-dialog .spectrum, #crystal-dialog .model-detail { align-self: center; width: min(100%,27rem); height: auto; }
   #crystal-dialog .model-detail { display: flex; flex-direction: column; gap: .75rem; }
-  .note-head, .parameters { align-self: stretch; }
+  .note-head, .model-actions { align-self: stretch; }
   #crystal-dialog h2 { font-size: 1.65rem; margin: 0 0 .625rem; }
   #crystal-dialog .view-note { font-size: .9375rem; }
-  #crystal-dialog .parameters input { min-height: 1.5rem; }
-  .read-note { margin-top: 0; }
-}
-@media (min-width: 761px) and (max-width: 810px) {
-  .hero-copy h1 { font-size: 4.0625rem; }
+  .read-note { margin-top: .25rem; }
 }
 @media (max-width: 760px) {
-  .hero-inner { display: flex; flex-direction: column; align-items: stretch; padding: 0 0 1.2rem; min-height: 0; }
-  .hero-copy { padding: 2rem 0 0; }
-  .discipline { font-size: .75rem; }
-  .hero-copy h1 { font-size: 4.875rem; margin-block: 1.25rem .625rem; }
-  .hero-affiliation { font-size: 1.1875rem; }
-  .hero-description { font-size: 1.0625rem; margin-top: .75rem; line-height: 1.55; max-width: 30rem; }
-  .hero-actions { margin-top: 1.3rem; gap: 1.5rem; }
-  .hero-actions a { min-height: 2.75rem; gap: .75rem; }
-  .about-link { display: none; }
-  .hero-inner > .specimen { margin: .625rem 0 0; }
-  .hero-inner > .specimen .sample-view { margin: 0; height: clamp(14.25rem, 32svh, 20rem); }
-  .hero-stage::before { background: radial-gradient(ellipse 69% 34% at 50% 60%, color-mix(in srgb,var(--field) 28%,transparent), transparent); }
+  .hero-inner { display: flex; flex-direction: column; align-items: stretch; padding: 0 0 1rem; min-height: 0; }
+  .hero-copy { padding: 1.25rem 0 0; }
+  .discipline { font-size: clamp(.75rem, 3.19vw, .875rem); }
+  .hero-copy h1 { font-size: min(16.5vw,5.5rem); margin-block: 1rem .5rem; }
+  .hero-affiliation { font-size: 1.125rem; }
+  .hero-description { font-size: 1rem; margin-top: .625rem; line-height: 1.55; max-width: 32rem; }
+  .hero-motto { margin-top: .95rem; font-size: 1.3125rem; gap: .75rem; }
+  .hero-motto::before { width: 2.25rem; }
+  .hero-inner > .specimen { margin-top: .625rem; }
+  .hero-inner > .specimen .sample-view { height: min(76vw,24rem); }
+  .hero-stage { background: linear-gradient(to bottom,transparent,var(--paper) 88%),var(--sky) left top / auto 100% no-repeat; }
+  .hero-stage::before {
+    background: var(--sky) 69% bottom / auto 68% no-repeat;
+    mask-image: linear-gradient(to bottom,transparent 32%,#000 53%,#000 76%,transparent 96%);
+  }
   .specimen-stage { grid-template-rows: auto auto; }
-  .hero-inner > .specimen > .specimen-caption .specimen-tools { right: -.5rem; top: .625rem; flex-direction: column-reverse; }
-  .specimen-tools .icon-control { width: 2.5rem; height: 2.5rem; }
-  .model-tag { font-size: .8125rem; }
-  .scale-tabs { gap: 1.5rem; }
-  .spectrum { width: min(99%,25rem); margin: .625rem 0 .35rem; }
+  .specimen-tools .icon-control { width: 2.375rem; height: 2.375rem; }
+  .spectrum { width: min(99%,25rem); margin-top: .625rem; }
   .plot-label, .frequency-readout { font-size: .75rem; }
   .axis-type { font-size: 15px; }
-  #crystal-dialog .specimen-caption { flex-wrap: wrap-reverse; justify-content: center; gap: .375rem 1rem; }
 }
 @media (max-width: 510px) {
-  .hero-copy { padding-top: 1.625rem; }
-  .hero-copy h1 { font-size: 4.125rem; }
   .hero-affiliation { font-size: 1.0625rem; }
-  .hero-description { font-size: 1rem; }
-  .hero-inner > .specimen .sample-view { max-height: 66vw; }
-  .hero-actions { margin-top: 1rem; }
   .frequency-readout { right: 4%; }
 }
 @media (max-width: 370px) {
-  .hero-copy h1 { font-size: 3.5rem; }
-  .hero-actions { gap: 1rem; }
-  .hero-actions a { font-size: .875rem; }
   .hero-affiliation { font-size: 1rem; }
-  .scale-tabs { gap: .875rem; }
   .plot-label, .frequency-readout, #crystal-dialog :is(.plot-label,.frequency-readout) { font-size: .71875rem; }
   .plot-label { gap: .25rem; }
   .plot-label span + span::before { margin-right: .25rem; }
   .frequency-readout, #crystal-dialog .frequency-readout { right: 0; gap: .35rem; }
 }
 @media (max-height: 750px) and (max-width: 760px) {
-  .hero-copy { padding-top: 1.25rem; }
+  .hero-copy { padding-top: 1.125rem; }
   .hero-copy h1 { margin-block: .875rem .5rem; }
-  .hero-description, .hero-actions { margin-top: .75rem; }
-  .hero-inner > .specimen .sample-view { height: clamp(10rem, 27svh, 13rem); }
+  .hero-inner > .specimen .sample-view { height: min(72vw,20rem); }
+}
+@media (forced-colors: active) {
+  .hero-copy h1 em { color: CanvasText; }
 }
 @media print { .hero-stage { display: none; } }

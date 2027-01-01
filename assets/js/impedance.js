@@ -25,10 +25,11 @@ export function createSpectrum(figure) {
   const dots = $('.plot-points');
   const cursor = $('.cursor');
   const guide = $('.cursor-line');
-  const values = [$('#r-grain'), $('#r-boundary')];
-  const ticks = [...figure.querySelectorAll('[data-tick]')];
-  const stops = [...figure.querySelectorAll('#trace stop')];
-  let grainR, boundaryR, total, scale, grainF, boundaryF;
+  const grainR = 40000, boundaryR = 60000;
+  const total = grainR + boundaryR;
+  const scale = 320 / total;
+  const grainF = 1 / (2*Math.PI * grainR * grainC);
+  const boundaryF = 1 / (2*Math.PI * boundaryR * boundaryC);
   let fixed = null;
   let lastValue = null;
   const point = f => {
@@ -40,30 +41,7 @@ export function createSpectrum(figure) {
     : f >= 1e3 ? precision(f/1e3) + ' kHz'
       : f >= 1 ? precision(f) + ' Hz' : precision(f*1000) + ' mHz';
 
-  // Reserve space for the largest permitted arc while the sliders are in use.
-  function fitPlot() {
-    const peak = (Math.max(grainR,boundaryR)*.5 + grainR*.004)*scale;
-    const size = figure.closest('dialog') ? 196 : Math.ceil(Math.max(164, peak + 67));
-    const extra = size - 155;
-    $('.nyquist').setAttribute('viewBox','0 ' + (-extra) + ' 434 ' + size);
-    $('.axis-path').setAttribute('d', 'M34 ' + (15-extra) + ' V119 H380');
-    $('.loss-label').setAttribute('y',11-extra);
-  }
-  function refresh() {
-    [grainR,boundaryR] = values.map(el => Number(el.value)*1000);
-    for (const el of values) {
-      $('[for="' + el.id + '"] output').value = el.value + ' kΩ';
-      el.setAttribute('aria-valuetext',el.value + ' kilohms');
-    }
-    total = grainR + boundaryR;
-    scale = 320 / total;
-    fitPlot();
-    ticks.forEach(tick => { tick.textContent = +(Number(tick.dataset.tick) * total / 1000).toFixed(1); });
-    grainF = 1 / (2*Math.PI * grainR * grainC);
-    boundaryF = 1 / (2*Math.PI * boundaryR * boundaryC);
-    stops[1].setAttribute('offset', grainR/total-.045);
-    stops[2].setAttribute('offset', grainR/total+.045);
-
+  function drawCurve() {
     const coords = [];
     dots.replaceChildren();
     for (let i=0; i<=360; i++) {
@@ -110,35 +88,20 @@ export function createSpectrum(figure) {
     input.value = Math.round((x-34)/.32);
     return fraction;
   }
-  refresh();
+  drawCurve();
   cursor.removeAttribute('visibility');
   input.hidden = false;
   return {
-    fitPlot,
     setup(redraw) {
       input.addEventListener('input', () => {
         fixed = frequencyAt(input.value / 1000);
         redraw();
       });
-      values.forEach((el,index) => el.addEventListener('input', () => {
-        refresh();
-        fixed = index === 0 ? grainF : boundaryF;
-        redraw();
-      }));
-    },
-    reset() {
-      values.forEach(el => { el.value = el.defaultValue; });
-      fixed = null;
-      refresh();
     },
     release() { fixed = null; },
-    render(time, mode) {
+    render(time) {
       const sweep = .5 + .467 * Math.cos(time * .47 + 1.15);
-      const mid = grainR / total;
-      let x = sweep;
-      if (mode === 'point') x = mid * (.5 + .38 * Math.sin(time*.56));
-      if (mode === 'boundary') x = mid + (1-mid)*(.5+.38*Math.sin(time*.56));
-      return display(fixed ?? frequencyAt(x));
+      return display(fixed ?? frequencyAt(sweep));
     }
   };
 }

@@ -64,7 +64,7 @@ const fragmentShader = `
     vec3 reflection = vec3(1.,.98,.93) * (window * 1.3 + pow(max(dot(R,key),0.),28.) * .33)
                     + vec3(.77,.89,1.) * (strip * .82 + kicker * .67 + band * .5 + top * .91);
     reflection += vec3(.8,.9,1.) * (.12 * pow(max(0., R.y),6.) + .53 * rim);
-    reflection += vec3(1.,.35,.16) * panel(R, vec3(.65,-.53,-.77), vec2(.48,.1), .16) * .53;
+    reflection += vec3(.51,.29,1.) * panel(R, vec3(.65,-.53,-.77), vec2(.48,.1), .16) * .68;
     lit += reflection * tint * (.48 + .62 * metal + .14 * rim);
     lit += pigment * .16 * smoothstep(.62, .98, -R.y);
     lit *= mix(.59,1.05,1. - smoothstep(8.25,10.75,eye.z));
@@ -93,12 +93,12 @@ export function makeVacancy() {
   const sites = [];
   const keys = {
     K:  [finish(0xf7f8fa, .72, .54), .141, 'Potassium'],
-    Na: [finish(0x67cedf, .49, .67), .128, 'Sodium'],
-    Nb: [finish(0xffb842, .65, .7), .184, 'Niobium'],
-    O:  [finish(0xff4a22, .12, .59), .116, 'Oxygen']
+    Na: [finish(0x64f5ff, .49, .67), .128, 'Sodium'],
+    Nb: [finish(0xaf81ff, .54, .7), .184, 'Niobium'],
+    O:  [finish(0x398bff, .12, .69), .116, 'Oxygen']
   };
   const steel = finish(0xc1ccd6, .83, .7);
-  const frame = finish(0x798590, .65, .51);
+  const frame = finish(0x93bbef, .65, .51);
   const atom = (position, element) => {
     const [material, radius, name] = keys[element];
     const mesh = new Mesh(ball, material);
@@ -149,7 +149,7 @@ export function makeVacancy() {
     }
   }
   const ring = new Group();
-  const glow = new MeshBasicMaterial({color:0xff8556,transparent:true});
+  const glow = new MeshBasicMaterial({color:0x49e5ff,transparent:true});
   const dash = new TorusGeometry(.16,.015,9,12,Math.PI*.122);
   for (let i=0; i<10; i++) {
     const arc = new Mesh(dash,glow);
@@ -160,7 +160,6 @@ export function makeVacancy() {
   const curve = V(.15,1.14,.85).multiplyScalar(s);
   return {
     group, sites, ring,
-    get vacancyOpacity() { return glow.opacity; },
     update(time) {
       const phase = ((time % 8 + 8) % 8) / 4;
       const t = Math.max(0, Math.min(1, (1 - Math.abs(phase-1) - .29) / .42));

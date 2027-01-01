@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% unless page.url == '/' %}{{ page.title }} | {% endunless %}{{ site.title }} | {{ site.affiliation }}</title>
     <meta name="description" content="{{ site.description | escape }}">
-    <meta name="theme-color" content="#0d1116">
+    <meta name="theme-color" content="#060919">
     <script>
       try {
         const theme = localStorage.getItem('sixie-theme');
@@ -13,12 +13,12 @@
       } catch (_) {}
     </script>
     {% if site.keywords %}<meta name="keywords" content="{{ site.keywords | escape }}">{% endif %}
+    {% assign version = site.time | date: '%s' %}
     <link rel="canonical" href="{{ page.url | absolute_url }}">
-    <link rel="icon" href="{{ site.favicon }}" type="image/png">
-    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png">
+    <link rel="icon" href="{{ site.favicon }}?v={{ version }}" type="image/png">
+    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}?v={{ version }}" type="image/png">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/newsreader-latin.woff2' | relative_url }}">
-    {% assign version = site.time | date: '%s' %}
     {% assign icons = '/assets/img/icons.svg' | relative_url %}
     <link rel="stylesheet" href="{{ '/assets/css/observatory.css' | relative_url }}?v={{ version }}">
     {% if page.url == '/' %}
@@ -66,8 +66,8 @@
     <nav class="site-nav" aria-label="Primary navigation">
       <div class="nav-inner measure">
         <a id="top" class="nav-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
-          <img class="brand-mark on-dark" src="{{ site.favicon_dark }}" width="44" height="44" alt="SX">
-          <img class="brand-mark on-light" src="{{ site.favicon }}" width="44" height="44" alt="SX">
+          <img class="brand-mark on-dark" src="{{ site.favicon_dark }}?v={{ version }}" width="44" height="44" alt="SX">
+          <img class="brand-mark on-light" src="{{ site.favicon }}?v={{ version }}" width="44" height="44" alt="SX">
           <span>{{ site.title }}</span>
         </a>
         <div id="site-links" class="nav-links">
@@ -81,7 +81,7 @@
           <button id="theme-toggle" class="icon-control" type="button" aria-label="Switch to light theme" title="Switch to light theme" hidden>
             <svg class="icon on-dark" aria-hidden="true"><use href="{{ icons }}#sun"></use></svg><svg class="icon on-light" aria-hidden="true"><use href="{{ icons }}#moon"></use></svg>
           </button>
-          {% if site.email-1 %}<a class="nav-contact" href="mailto:{{ site.email-1 }}" aria-label="Email Sixie Chen">Contact <svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-up-right"></use></svg></a>{% endif %}
+          {% if site.email-1 %}<a class="nav-contact" href="mailto:{{ site.email-1 }}" aria-label="Email {{ site.title }}">Contact <svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-up-right"></use></svg></a>{% endif %}
           <button class="nav-toggle icon-control" type="button" aria-label="Open navigation" aria-controls="site-links" aria-expanded="false"><svg class="icon closed" aria-hidden="true"><use href="{{ icons }}#menu"></use></svg><svg class="icon opened" aria-hidden="true"><use href="{{ icons }}#x"></use></svg></button>
         </div>
       </div>

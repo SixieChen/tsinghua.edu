@@ -237,10 +237,10 @@ function ceramic(section, uniforms) {
         float key = max(0., dot(N,L));
         float back = pow(max(0.,dot(N,normalize(vec3(.92,.4,-.18)))),3.);
         float spec = pow(max(0.,dot(N,normalize(V+L))),21.);
-        vec3 base = mix(vec3(.22,.32,.43),vec3(.98,.89,.76),shade*.88+.12);
+        vec3 base = mix(vec3(.055,.11,.23),vec3(.72,.85,1.),shade*.89+.11);
         vec3 color = base * (.088 + key * .85 + .07 * N.y + rough * .072);
-        color += vec3(.25,.47,.75) * back + vec3(.45,.61,.77)*rim*.62;
-        color += vec3(.27,.27,.3) * spec * (.18+rough);
+        color += vec3(.3,.18,.88) * back + vec3(.28,.57,1.)*rim*.66;
+        color += vec3(.19,.32,.59) * spec * (.18+rough);
         color *= .78 + .22 * smoothstep(.0,.26,t);
         color *= .76 + fleck*.29 + .17 * rough;
         color *= 1. - .59 * smoothstep(.84,.97,rough);
@@ -251,8 +251,8 @@ function ceramic(section, uniforms) {
           float mask = max(.0, 1. - abs(p.x+.27*p.y)*.9);
           float pulse = (.23 + .77 * boundary) * (mask*.82 + path*.34)*(.8+.20*f);
           color *= mix(.19,.91,feature.z) * (.72+.28*smoothstep(.07,.45,t));
-          color += vec3(1.5,.28,.04) * pulse * (contact*2. + .26*(1.-t));
-          color += vec3(1.1,.55,.14)*pulse*pow(contact,7.);
+          color += vec3(.62,.14,2.5) * pulse * (contact*2. + .26*(1.-t));
+          color += vec3(.86,.65,1.4)*pulse*pow(contact,7.);
         #else
           float local = smoothstep(.31,.7,grit(p * 1.7));
           float strength = .23 + .77 * boundary;
@@ -260,8 +260,9 @@ function ceramic(section, uniforms) {
           float occlusion = 1. - smoothstep(.15,1.72,length(p.xz + vec2(-.42,.24)));
           color *= 1. - top*(.24 + .69*occlusion)* (1.-gap*.12);
           color *= .72 + .28 * smoothstep(-.31,.13,p.y);
-          color += vec3(1.7,.27,.02) * (contact * .86 + pow(contact,3.) * .84) * strength * (.06 + local*.77) * (.72 + .28*f);
-          color += vec3(.17,.053,.008) * pow(abs(p.y)/.37,6.) * (.32+strength*.6);
+          vec3 seam = mix(vec3(.08,1.55,2.7),vec3(1.3,.31,3.2),smoothstep(-1.,1.,p.x));
+          color += seam * (contact * .86 + pow(contact,3.) * .84) * strength * (.12 + local*.77) * (.72 + .28*f);
+          color += vec3(.041,.12,.32) * pow(abs(p.y)/.37,6.) * (.32+strength*.6);
         #endif
         gl_FragColor = vec4(color,1.);
         #include <colorspace_fragment>
@@ -328,12 +329,14 @@ const metal = {
       l *= 1. - .32 * smoothstep(.95,.992,cos((r-1.307)*155.))*smoothstep(1.275,1.315,r)*top;
       float inner = step(0., -side*p.y)*top;
       l *= 1. - .83 * inner * (1. - smoothstep(.23,1.74,length(p.xz + vec2(-.56,.08)))) * (1.16-gap*.13);
-      vec3 gold = vec3(1.,.376,.119);
-      vec3 highlight = vec3(1.,.92,.78);
-      vec3 color = mix(gold * pow(l,1.55),highlight * l, smoothstep(.79,1.74,l)*.84);
-      color += vec3(1.,.7,.4) * pow(1.-abs(dot(V,N)),4.) * .49;
+      float violet = smoothstep(-1.4,1.2,p.x+.32*p.z);
+      vec3 metal = mix(vec3(.056,.42,.98),vec3(.41,.145,1.),violet);
+      vec3 highlight = vec3(.8,.93,1.);
+      vec3 color = mix(metal * pow(l,1.5),highlight * l, smoothstep(.64,1.65,l)*.96);
+      vec3 edge = mix(vec3(.09,.83,1.6),vec3(.86,.37,1.8),violet);
+      color += edge * (pow(1.-abs(dot(V,N)),4.) * .62 + .56 * smoothstep(1.402,1.42,r));
       float signV = side*voltage;
-      vec3 tint = mix(vec3(.14,.66,1.),vec3(1.,.18,.018),step(0.,signV));
+      vec3 tint = mix(vec3(.04,.84,1.),vec3(.79,.19,1.),step(0.,signV));
       color += tint * abs(signV) * (.055 + .64 * smoothstep(1.35,1.422,r));
       gl_FragColor = vec4(color,1.);
       #include <colorspace_fragment>
@@ -360,7 +363,7 @@ export function makeSpecimen(section) {
           vec3 N = normalize(n);
           float key = max(0.,dot(N,normalize(vec3(-.52,.78,.52))));
           float glint = pow(max(0.,dot(N,normalize(vec3(-.3,.35,.87)))),24.);
-          vec3 c = vec3(.96,.071,.012)*(.085+key) + .75*glint;
+          vec3 c = vec3(.6,.037,1.)*(.17+key) + .9*glint;
           gl_FragColor = vec4(c,1.);
           #include <colorspace_fragment>
         }`
@@ -402,7 +405,7 @@ export function makeSpecimen(section) {
   const g = new BufferGeometry();
   g.setAttribute('position',new BufferAttribute(new Float32Array(guides),3));
   const lines = new LineSegments(g,new LineDashedMaterial({
-    color:0xe6cfb9, dashSize:.035, gapSize:.046, transparent:true, opacity:.52
+    color:0xc3dfff, dashSize:.035, gapSize:.046, transparent:true, opacity:.58
   }));
   lines.computeLineDistances();
   group.add(lines);

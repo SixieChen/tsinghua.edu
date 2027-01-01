@@ -1,29 +1,48 @@
 <header class="hero-stage" aria-labelledby="hero-name">
   <div class="hero-inner measure">
     <div class="hero-copy">
-      <p class="discipline"><svg width="42" height="18" viewBox="0 0 42 18" fill="none" aria-hidden="true"><path d="M1 9c5 0 5-7 10-7s5 14 10 14 5-14 10-14 5 7 10 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Defect Chemistry</p>
+      <p class="discipline">ferroelectrics, <span>solid state chemistry,</span> <span>functional ceramics</span></p>
       {% assign given = site.title | split: ' ' | first %}
       <h1 id="hero-name">{{ given }} <em>{{ site.title | remove_first: given | strip }}</em><span aria-hidden="true">.</span></h1>
       <p class="hero-affiliation">{{ site.position }} at <a href="{{ site.affiliation_link }}">{{ site.affiliation }}</a></p>
-      <p class="hero-description">I use <strong>impedance spectroscopy</strong> to study point defects and grain boundaries in piezoelectric ceramics.</p>
-      <div class="hero-actions">
-        <a class="primary-action" href="{{ '/research.html' | relative_url }}">Research <svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-up-right"></use></svg></a>
-        <a class="secondary-action" href="{{ '/publications.html' | relative_url }}">Publications <svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-up-right"></use></svg></a>
-      </div>
+      <p class="hero-description">I use <strong>impedance spectroscopy</strong> to study <span>point defects</span> and <span>planar defects</span> (<span>grain boundaries</span>, <span>ceramic–electrode</span> interfaces, and surfaces) in piezoelectric ceramics.</p>
+      <p class="hero-motto">More is different.</p>
     </div>
-    <a class="about-link" href="#main-content"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-down"></use></svg> About me</a>
-    <figure class="specimen" aria-label="Impedance spectroscopy of piezoelectric ceramics" data-scale="ceramic">
+    <figure class="specimen" aria-label="Impedance spectroscopy of piezoelectric ceramics">
       <div class="specimen-stage">
         <div class="sample-view">
-          <img id="specimen-poster" src="{{ '/assets/img/ceramic.webp' | relative_url }}" width="1280" height="960" fetchpriority="high" alt="A polycrystalline KNN piezoelectric ceramic between two gold electrodes">
-          <canvas id="crystal-canvas" role="img" aria-label="KNN piezoelectric ceramic" aria-describedby="model-help" hidden></canvas>
-          <span id="model-help" class="visually-hidden">Drag the model or press the arrow keys to rotate. Home resets the view.</span>
-          <div class="model-tag" aria-hidden="true" hidden><span>KNN</span></div>
-          <span class="atom-label" hidden></span>
-          <button id="sample-action" type="button" aria-pressed="false" hidden></button>
+          <div class="model-field">
+            <span id="model-help" class="visually-hidden">Drag any model or use the arrow keys to rotate it. Home resets its orientation.</span>
+            <svg class="orbit" viewBox="0 0 640 440" preserveAspectRatio="none" aria-hidden="true">
+              <g transform="translate(320 128) rotate(-16)">
+                <ellipse rx="185" ry="73"/>
+                <ellipse rx="195" ry="79" stroke-dasharray="1 8"/>
+                <circle class="satellite" cx="164" cy="34" r="2"/>
+              </g>
+            </svg>
+            <canvas id="crystal-canvas" aria-hidden="true" hidden></canvas>
+            <svg class="magnifications" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path class="grain-link" d="M37 32 H29 L20 49"/>
+              <path class="boundary-link" d="M63 32 H71 L80 50"/>
+              <path class="ceramic-link" d="M35 28 H30 L25 15 H23"/>
+            </svg>
+            <div class="model ceramic" data-model="ceramic" role="img" aria-label="KNN piezoelectric ceramic between two electrodes">
+              <img src="{{ '/assets/img/ceramic.webp' | relative_url }}?v={{ version }}" width="960" height="720" fetchpriority="high" alt="">
+            </div>
+            <div class="model point" data-model="point" role="img" aria-label="An oxygen ion hopping to a vacant site in KNN">
+              <img src="{{ '/assets/img/point.webp' | relative_url }}?v={{ version }}" width="960" height="720" alt="">
+            </div>
+            <div class="model boundary" data-model="boundary" role="img" aria-label="Defects segregating at KNN grain boundaries">
+              <img src="{{ '/assets/img/boundary.webp' | relative_url }}?v={{ version }}" width="960" height="720" alt="">
+            </div>
+            <span class="ceramic-name" aria-hidden="true">KNN ceramic</span>
+            <span class="model-name point-name" aria-hidden="true">Point defects</span>
+            <span class="model-name boundary-name" aria-hidden="true">Grain boundaries</span>
+            <span class="atom-label" hidden></span>
+          </div>
         </div>
         <div class="spectrum">
-          <svg viewBox="0 0 434 155" class="nyquist" role="img" aria-labelledby="plot-title plot-desc">
+          <svg viewBox="0 -9 434 164" class="nyquist" role="img" aria-labelledby="plot-title plot-desc">
             <title id="plot-title">Nyquist plot</title>
             <desc id="plot-desc">Model of grain and grain boundary impedance. The higher-frequency response is on the left. Both axes are in kilohms.</desc>
             <defs>
@@ -35,14 +54,14 @@
               </linearGradient>
             </defs>
             <path class="grid-path" d="M34 55 H376 M34 23 H376 M34 87 H376 M98 19 V119 M162 19 V119 M226 19 V119 M290 19 V119 M354 19 V119"/>
-            <path class="axis-path" d="M34 15 V119 H380"/>
+            <path class="axis-path" d="M34 6 V119 H380"/>
             <g class="axis-type">
               <text x="25" y="124" text-anchor="end">0</text>
-              <text x="25" y="60" text-anchor="end" data-tick=".2">20</text>
-              <text x="162" y="139" text-anchor="middle" data-tick=".4">40</text>
-              <text x="354" y="139" text-anchor="middle" data-tick="1">100</text>
+              <text x="25" y="60" text-anchor="end">20</text>
+              <text x="162" y="139" text-anchor="middle">40</text>
+              <text x="354" y="139" text-anchor="middle">100</text>
               <text x="387" y="124">Z′</text>
-              <text class="loss-label" x="35" y="11" text-anchor="middle">−Z″</text>
+              <text x="35" y="2" text-anchor="middle">−Z″</text>
             </g>
             <path class="plot-path" stroke="url(#trace)" d="M34 119 A64 64 0 0 1 162 119 A96 96 0 0 1 354 119"/>
             <g class="plot-points"></g>
@@ -57,28 +76,22 @@
           <div class="frequency-readout"><span class="region"></span><output for="frequency" aria-live="off"></output></div>
         </div>
       </div>
-      <figcaption class="specimen-caption">
-        <div class="scale-tabs" role="group" aria-label="Structure" hidden>
-          <button type="button" data-mode="ceramic" aria-pressed="true">Ceramic</button>
-          <button type="button" data-mode="point" aria-pressed="false">Point defects</button>
-          <button type="button" data-mode="boundary" aria-pressed="false">Grain boundaries</button>
-        </div>
-        <div class="specimen-tools" hidden>
-          <button id="motion-toggle" class="icon-control" type="button" aria-label="Pause animation" title="Pause animation"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#pause"></use></svg><svg class="icon" aria-hidden="true"><use href="{{ icons }}#play"></use></svg></button>
-          <button id="reset-crystal" class="icon-control" type="button" aria-label="Reset view" title="Reset view"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#rotate-ccw"></use></svg></button>
-          <button id="expand-crystal" class="icon-control" type="button" aria-label="Explore model" aria-haspopup="dialog" title="Explore model"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#maximize-2"></use></svg><svg class="icon" aria-hidden="true"><use href="{{ icons }}#minimize-2"></use></svg></button>
-        </div>
-      </figcaption>
+      <div class="specimen-tools" role="group" aria-label="Model controls" hidden>
+        <button id="motion-toggle" class="icon-control" type="button" aria-label="Pause animation" title="Pause animation"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#pause"></use></svg><svg class="icon" aria-hidden="true"><use href="{{ icons }}#play"></use></svg></button>
+        <button id="reset-crystal" class="icon-control" type="button" aria-label="Reset view" title="Reset view"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#rotate-ccw"></use></svg></button>
+        <button id="expand-crystal" class="icon-control" type="button" aria-label="Explore model" aria-haspopup="dialog" title="Explore model"><svg class="icon" aria-hidden="true"><use href="{{ icons }}#maximize-2"></use></svg><svg class="icon" aria-hidden="true"><use href="{{ icons }}#minimize-2"></use></svg></button>
+      </div>
       <div class="model-detail">
         <div class="note-head">
           <h2>Impedance spectroscopy</h2>
-          <p class="view-note"></p>
+          <p class="view-note">The high-frequency arc reflects transport within grains. The low-frequency arc comes from grain boundaries.</p>
         </div>
-        <div class="parameters">
-          <label for="r-grain">Grain resistance <output for="r-grain">40 kΩ</output></label>
-          <input id="r-grain" type="range" min="20" max="60" step="1" value="40">
-          <label for="r-boundary">Boundary resistance <output for="r-boundary">60 kΩ</output></label>
-          <input id="r-boundary" type="range" min="40" max="80" step="1" value="60">
+        <div class="model-actions">
+          <div class="experiments" role="group" aria-label="Model animations" hidden>
+            <button id="ac-drive" type="button" aria-pressed="false">AC voltage</button>
+            <button id="ion-hop" type="button">Oxygen hop</button>
+            <button id="segregation" type="button" aria-pressed="true">Segregation</button>
+          </div>
           <a class="read-note" href="{{ '/knowledge.html#direct-bridge-between-defects-and-impedance-spectroscopy' | relative_url }}">Research notes <svg class="icon" aria-hidden="true"><use href="{{ icons }}#arrow-up-right"></use></svg></a>
         </div>
       </div>
