@@ -5,7 +5,7 @@ title: Home
 
 ## About Me
 
-I am a PhD student in the State Key Laboratory of New Ceramics and Fine Processing at Tsinghua University’s School of Materials Science and Engineering. My advisors are Prof. Ke Wang and Dr. Ze Xu. I earned my bachelor’s degree at Tsinghua, majoring in Basic Science of Mathematics and Physics with a second major in Materials Science and Engineering.
+I am a PhD student in the State Key Laboratory of New Ceramics and Fine Processing at Tsinghua University’s School of Materials Science and Engineering, under supervision of Prof. Ke Wang and Prof. Ze Xu. I earned my bachelor’s degree at Tsinghua, majoring in Basic Science of Mathematics and Physics with a second major in Materials Science and Engineering.
 
 
 ## Awards
